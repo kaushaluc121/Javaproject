@@ -1,4 +1,4 @@
-name: Java Maven CI (Ubuntu)
+name: Java Maven CI + Docker
 
 on:
   push:
@@ -21,8 +21,9 @@ jobs:
           java-version: 17
           cache: maven
 
-      - name: Verify Maven
-        run: mvn -version
-
-      - name: Build application (skip tests)
+      - name: Build JAR (skip tests)
         run: mvn clean package -DskipTests
+
+      - name: Build Docker image
+        run: |
+          docker build -t javaproject:latest .
