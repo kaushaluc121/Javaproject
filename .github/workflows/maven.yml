@@ -1,0 +1,54 @@
+name: Java Maven CI + Docker + Ngrok Public URL
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout repo
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Step 2: Set up Java 17
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+
+      # Step 3: Build JAR with Maven
+      - name: Build JAR (skip tests)
+        run: mvn clean package -DskipTests
+
+      # Step 4: Build Docker image
+      - name: Build Docker image
+        run: docker build -t javaproject:latest .
+
+      # Step 5: Run Docker container
+      - name: Run Docker container
+        run: docker run -d -p 8080:8080 --name javaproject javaproject:latest
+
+      # Step 6: Install jq and ngrok (fixed version, no apt repo)
+      - name: Install jq and ngrok
+        run: |
+          sudo apt update
+          sudo apt install -y jq unzip curl
+          curl -s -L https://bin.equinox.io/c/4VmDzA7iaHb/ngrok-stable-linux-amd64.zip -o ngrok.zip
+          unzip ngrok.zip
+          sudo mv ngrok /usr/local/bin/ngrok
+          ngrok version
+
+      # Step 7: Start ngrok tunnel and show public URL
+      - name: Start ngrok tunnel
+        run: |
+          nohup ngrok http 8080 --log=stdout > ngrok.log &
+          sleep 5
+          echo "Temporary public URL:"
+          curl -s http://127.0.0.1:4040/api/tunnels | jq -r '.tunnels[0].public_url'
