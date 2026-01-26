@@ -14,9 +14,14 @@ jobs:
       image: centos:7
 
     steps:
+      - name: Fix CentOS 7 repositories (EOL)
+        run: |
+          sed -i 's|mirrorlist=|#mirrorlist=|g' /etc/yum.repos.d/CentOS-Base.repo
+          sed -i 's|#baseurl=http://mirror.centos.org|baseurl=http://vault.centos.org|g' /etc/yum.repos.d/CentOS-Base.repo
+          yum clean all
+
       - name: Install dependencies
         run: |
-          yum -y update
           yum -y install git java-17-openjdk java-17-openjdk-devel
 
       - name: Checkout code
