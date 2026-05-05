@@ -1,0 +1,24 @@
+Designed and implemented a production-grade DevOps architecture to manage multi-environment deployments (Dev, QA, UAT, Prod) with high availability, scalability, and automation.
+
+🔧 Tech Stack
+Cloud: AWS
+Infrastructure as Code: Terraform
+Containerization: Docker
+Orchestration: Kubernetes (EKS)
+CI/CD: Jenkins
+Monitoring: Prometheus, Grafana
+Logging: ELK Stack
+Scripting: Bash, Python
+📌 Key Features
+Built modular Terraform code to provision VPC, EC2, EKS clusters, IAM roles, and networking components
+Containerized applications using Docker and deployed on Kubernetes with auto-scaling (HPA + Karpenter)
+Designed CI/CD pipelines in Jenkins for automated build, test, and deployment
+Implemented blue-green and rolling deployment strategies to ensure zero downtime
+Integrated centralized logging (ELK) and monitoring (Prometheus + Grafana) for observability
+Automated infrastructure validation and health checks using custom Python & Bash scripts
+Used AWS CloudTrail & WAF logs for security auditing and alerting
+📈 Outcome
+Reduced deployment time by ~60%
+Improved system reliability and uptime (99.9%)
+Enabled faster debugging with centralized logging and monitoring
+Fully automated infra provisioning and application deployment
