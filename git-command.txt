@@ -1,51 +1,89 @@
-git config --global user.name "Your Name"
-git config --global user.email "your@email.com"
-git config --list
+# -------------------------
+# 🔧 GIT CONFIGURATION
+# -------------------------
 
-git init
-git clone <repo_url>
-git status
-git add <file>
-git add .
-git commit -m "message"
-git push origin <branch>
-git pull origin <branch>
+git config --global user.name "Your Name"     # Set your Git username (used in commits)
+git config --global user.email "your@email.com"  # Set your Git email (used in commits)
+git config --list                             # Show all Git configurations
 
-git branch
-git branch <branch_name>
-git checkout <branch_name>
-git checkout -b <branch_name>
-git switch <branch_name>
-git merge <branch_name>
-git branch -d <branch_name>
+# -------------------------
+# 📁 REPOSITORY SETUP
+# -------------------------
 
-git remote -v
-git remote add origin <repo_url>
-git push -u origin main
+git init                                      # Initialize a new Git repository in current folder
+git clone <repo_url>                          # Clone an existing remote repository
 
-git log
-git log --oneline
-git diff
-git show <commit_id>
+# -------------------------
+# 📌 BASIC WORKFLOW
+# -------------------------
 
-git restore <file>
-git reset <file>
-git reset --hard
-git revert <commit_id>
+git status                                    # Show current changes (staged/unstaged files)
+git add <file>                                # Add specific file to staging area
+git add .                                     # Add all files to staging area
+git commit -m "message"                       # Commit staged changes with message
+git push origin <branch>                      # Push changes to remote branch
+git pull origin <branch>                      # Pull latest changes from remote
 
-git stash
-git stash pop
-git stash list
-git stash apply
+# -------------------------
+# 🌿 BRANCHING
+# -------------------------
 
+git branch                                    # List all branches
+git branch <branch_name>                      # Create a new branch
+git checkout <branch_name>                    # Switch to existing branch
+git checkout -b <branch_name>                 # Create + switch to new branch
+git switch <branch_name>                      # Modern way to switch branch
+git merge <branch_name>                       # Merge specified branch into current branch
+git branch -d <branch_name>                   # Delete a branch
 
-git tag
-git tag <tag_name>
-git push origin <tag_name>
+# -------------------------
+# 🌐 REMOTE REPOSITORY
+# -------------------------
 
-git rebase <branch>
-git cherry-pick <commit_id>
-git fetch
-git clean -fd
+git remote -v                                 # Show remote repository URLs
+git remote add origin <repo_url>              # Add remote repository
+git push -u origin main                       # Push and set upstream for main branch
 
+# -------------------------
+# 📜 HISTORY & CHANGES
+# -------------------------
 
+git log                                       # Show detailed commit history
+git log --oneline                             # Show compact commit history
+git diff                                      # Show changes not yet staged
+git show <commit_id>                          # Show details of a specific commit
+
+# -------------------------
+# 🔄 UNDO / RESET
+# -------------------------
+
+git restore <file>                            # Discard changes in working directory
+git reset <file>                              # Unstage file (remove from staging)
+git reset --hard                              # Reset everything (⚠️ deletes all local changes)
+git revert <commit_id>                        # Undo a commit safely by creating new commit
+
+# -------------------------
+# 📦 STASH (TEMP SAVE)
+# -------------------------
+
+git stash                                     # Save uncommitted changes temporarily
+git stash pop                                 # Apply and remove last stash
+git stash list                                # List all stashes
+git stash apply                               # Apply stash without removing it
+
+# -------------------------
+# 🏷️ TAGGING
+# -------------------------
+
+git tag                                       # List all tags
+git tag <tag_name>                            # Create a new tag
+git push origin <tag_name>                    # Push tag to remote
+
+# -------------------------
+# 🔀 ADVANCED
+# -------------------------
+
+git rebase <branch>                           # Reapply commits on top of another branch
+git cherry-pick <commit_id>                   # Apply specific commit to current branch
+git fetch                                     # Fetch latest changes (without merging)
+git clean -fd                                 # Remove untracked files & directories (⚠️ dangerous)
