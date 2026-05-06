@@ -87,3 +87,5 @@ git rebase <branch>                           # Reapply commits on top of anothe
 git cherry-pick <commit_id>                   # Apply specific commit to current branch
 git fetch                                     # Fetch latest changes (without merging)
 git clean -fd                                 # Remove untracked files & directories (⚠️ dangerous)
+
+This is all the command when we can use in git for modification and changes👌
