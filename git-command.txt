@@ -1,0 +1,51 @@
+git config --global user.name "Your Name"
+git config --global user.email "your@email.com"
+git config --list
+
+git init
+git clone <repo_url>
+git status
+git add <file>
+git add .
+git commit -m "message"
+git push origin <branch>
+git pull origin <branch>
+
+git branch
+git branch <branch_name>
+git checkout <branch_name>
+git checkout -b <branch_name>
+git switch <branch_name>
+git merge <branch_name>
+git branch -d <branch_name>
+
+git remote -v
+git remote add origin <repo_url>
+git push -u origin main
+
+git log
+git log --oneline
+git diff
+git show <commit_id>
+
+git restore <file>
+git reset <file>
+git reset --hard
+git revert <commit_id>
+
+git stash
+git stash pop
+git stash list
+git stash apply
+
+
+git tag
+git tag <tag_name>
+git push origin <tag_name>
+
+git rebase <branch>
+git cherry-pick <commit_id>
+git fetch
+git clean -fd
+
+
