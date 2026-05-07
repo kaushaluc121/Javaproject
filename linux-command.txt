@@ -1,0 +1,102 @@
+
+					echo "-----------------All Linux Commands--------------------"
+
+
+						📂 File & Directory Management
+
+ls – List files and directories
+cd – Change directory
+pwd – Show current directory
+mkdir – Create directory
+rmdir – Remove empty directory
+rm – Remove files/directories
+cp – Copy files/directories
+mv – Move or rename files
+touch – Create empty file
+find – Search for files
+locate – Quickly find files (indexed)
+
+							📄 File Viewing & Editing
+
+cat – Display file content
+less – View file page by page
+more – Similar to less
+head – First lines of file
+tail – Last lines of file
+nano – Simple text editor
+vim – Advanced text editor
+
+							🔐 Permissions & Ownership
+chmod – Change permissions
+chown – Change file owner
+chgrp – Change group ownership
+
+
+							  ⚙️ Process Management
+ps – Show running processes
+top – Real-time system monitor
+htop – Enhanced top
+kill – Terminate process
+killall – Kill processes by name
+bg – Resume in background
+fg – Bring to foreground
+
+							  📦 Package Management
+
+(Depends on distro)
+
+Debian/Ubuntu:
+apt update
+apt upgrade
+apt install <package>
+apt remove <package>
+
+								🌐 Networking
+ping – Check connectivity
+ifconfig / ip a – Show network interfaces
+netstat – Network stats
+ss – Socket stats
+curl – Fetch data from URLs
+wget – Download files
+
+							      💾 Disk & Storage
+df – Disk space usage
+du – File size usage
+mount – Mount filesystem
+umount – Unmount filesystem
+lsblk – List disks
+fdisk – Disk partitioning
+
+							🔍 Searching & Text Processing
+grep – Search text patterns
+awk – Text processing
+sed – Stream editor
+sort – Sort lines
+uniq – Remove duplicates
+wc – Count lines/words
+
+
+							     🧰 System Information
+uname -a – System info
+whoami – Current user
+who – Logged-in users
+uptime – System uptime
+free – Memory usage
+top – CPU/memory usage
+
+
+								🔑 User Management
+adduser / useradd – Create user
+passwd – Change password
+userdel – Delete user
+groups – Show groups
+
+
+								🖥️ System Control
+shutdown – Shut down system
+reboot – Restart system
+systemctl – Manage services
+service – Control services (older systems)
+
+
+
