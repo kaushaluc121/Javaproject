@@ -1,0 +1,34 @@
+name: Java Maven CI (CentOS)
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    container:
+      image: centos:7
+
+    steps:
+      - name: Fix CentOS 7 repositories (EOL)
+        run: |
+          sed -i 's|mirrorlist=|#mirrorlist=|g' /etc/yum.repos.d/CentOS-Base.repo
+          sed -i 's|#baseurl=http://mirror.centos.org|baseurl=http://vault.centos.org|g' /etc/yum.repos.d/CentOS-Base.repo
+          yum clean all
+
+      - name: Install dependencies
+        run: |
+          yum -y install git java-17-openjdk java-17-openjdk-devel
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Make Maven wrapper executable
+        run: chmod +x mvnw
+
+      - name: Build and test with Maven
+        run: ./mvnw clean verify
